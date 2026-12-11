@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AARAV.3D — Creative Developer & 3D Web Portfolio</title>
+  <meta name="description" content="Modern 3D interactive WebGL portfolio with GSAP motion choreography, custom shaders, and spatial UI." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-brand" data-brand>AARAV.3D</div>
+    <div class="preloader-bar-wrap">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+    <div class="preloader-meta">INITIALIZING SOLAR SYSTEM • <span id="preloader-pct">0%</span></div>
+  </div>
+
+  <!-- Top Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Custom Magnetic Cursor -->
+  <div class="custom-cursor" aria-hidden="true">
+    <div class="cursor-ring">
+      <span class="cursor-label">VIEW</span>
+    </div>
+    <div class="cursor-dot"></div>
+  </div>
+
+  <!-- Fixed 3D WebGL Canvas & Atmospheric Layers -->
+  <canvas id="webgl-canvas" data-cursor-label="DRAG 3D"></canvas>
+  <div class="ambient-aurora" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <!-- Glassmorphic Floating Navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-orb" aria-hidden="true"></span>
+      <span data-brand>AARAV.3D</span>
+    </a>
+
+    <nav aria-label="Primary Navigation">
+      <ul class="nav-links">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#work" class="nav-link">Work</a></li>
+        <li><a href="#skills" class="nav-link">3D Stack</a></li>
+        <li><a href="#experience" class="nav-link">Journey</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="sound-toggle" id="sound-toggle" type="button" title="Toggle UI Synth Sound" aria-label="Toggle UI Synth Sound" aria-pressed="false">
+        <span class="sound-bars" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+      </button>
+      <a href="#contact" class="btn-pill magnetic">Let's Talk ↗</a>
+      <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#skills">3D Stack</a>
+    <a href="#experience">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <main>
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="hero-availability">Available for Freelance & Full-Time</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-title">
+              <span class="line"><span class="line-inner">EXPLORING</span></span>
+              <span class="line"><span class="line-inner gradient-word">3D COSMIC</span></span>
+              <span class="line"><span class="line-inner">EXPERIENCES</span></span>
+            </h1>
+
+            <p class="hero-desc" id="hero-desc">
+              Main high-performance 3D websites, interactive WebGL worlds, aur motion-first digital products banata hoon.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#work" class="btn-primary magnetic">
+                Explore 3D Work
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#contact" class="btn-glass magnetic">
+                Start a Project
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-hud">
+            <div class="hud-badge tilt-3d">
+              <div class="hud-pulse" aria-hidden="true">☀</div>
+              <div>
+                <strong>Interactive 3D Solar System</strong>
+                <span>Space ko click & drag karke Sun, planets aur rings explore karein</span>
+              </div>
+            </div>
+            <div class="hud-badge tilt-3d">
+              <div class="hud-pulse" aria-hidden="true">🪐</div>
+              <div>
+                <strong>Real-Time Orbital Physics</strong>
+                <span>GLSL Sun Corona + 7 Planets + Asteroid Belt</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <div class="scroll-mouse"><span></span></div>
+        <span>SCROLL TO EXPLORE</span>
+      </div>
+    </section>
+
+    <!-- ==================== KINETIC MARQUEE ==================== -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track" id="marquee-track"></div>
+    </div>
+
+    <!-- ==================== ABOUT & BENTO CRAFT ==================== -->
+    <section id="about">
+      <div class="container">
+        <div class="section-eyebrow">01 / SPATIAL PHILOSOPHY</div>
+        <h2 class="section-title">Design meets Real-Time 3D Engineering</h2>
+        <p class="section-subtitle">
+          Har pixel me depth, har scroll par ek smooth kahani — modern web experiences jo static pages se bilkul alag feel hote hain.
+        </p>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-bio tilt-3d">
+            <div class="depth-layer-1">
+              <h3>Main boring flat websites nahi banata — main interactive digital worlds design karta hoon.</h3>
+            </div>
+            <p class="depth-layer-1">
+              Mera focus Three.js, custom GLSL shaders, aur buttery-smooth GSAP animations ko clean engineering ke saath blend karne par hai, taaki aapka brand ya portfolio pehli nazar me yaadgar ban jaye.
+            </p>
+          </div>
+
+          <div class="bento-card bento-cube-card tilt-3d">
+            <div class="orrery-scene" aria-hidden="true">
+              <div class="orrery-sun"></div>
+              <div class="orrery-orbit orrery-orbit-1">
+                <span class="orrery-planet orrery-earth"></span>
+              </div>
+              <div class="orrery-orbit orrery-orbit-2">
+                <span class="orrery-planet orrery-saturn"></span>
+              </div>
+            </div>
+            <div>
+              <strong>Mini 3D Solar Orrery</strong>
+              <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;">
+                Hover cards to accelerate orbital speed & spotlight glare
+              </p>
+            </div>
+          </div>
+
+          <div class="bento-card bento-stats tilt-3d" id="stats-grid"></div>
+
+          <div class="bento-card bento-location tilt-3d">
+            <div class="section-eyebrow" style="margin-bottom: 0;">BASE STATION</div>
+            <div>
+              <h3 style="font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 6px;" id="location-text">
+                New Delhi, India • IST
+              </h3>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">
+                Worldwide remote collaboration for startups, creators & agencies.
+              </p>
+            </div>
+            <a href="#contact" class="btn-glass" style="align-self: flex-start; padding: 10px 18px; font-size: 0.84rem;">
+              Book Discovery Call ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SELECTED WORK ==================== -->
+    <section id="work">
+      <div class="container">
+        <div class="work-header">
+          <div>
+            <div class="section-eyebrow">02 / SELECTED WORK</div>
+            <h2 class="section-title">Featured 3D & Motion Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button class="filter-pill active" data-filter="all" type="button">All</button>
+            <button class="filter-pill" data-filter="3d" type="button">3D & WebGL</button>
+            <button class="filter-pill" data-filter="ai" type="button">AI & Motion</button>
+            <button class="filter-pill" data-filter="fullstack" type="button">Full-Stack</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3D SKILL SPHERE & CAPABILITIES ==================== -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-eyebrow">03 / TECH ARSENAL</div>
+        <h2 class="section-title">Interactive 3D Tech Sphere</h2>
+        <p class="section-subtitle">
+          Sphere ke upar mouse move karke technologies ko 3D space me spin aur inspect karein.
+        </p>
+
+        <div class="skills-layout">
+          <div class="skill-orb-stage" id="skill-orb-stage" data-cursor-label="SPIN">
+            <span class="skill-orb-hint">MOVE CURSOR TO ROTATE 3D SPHERE</span>
+          </div>
+
+          <div class="capabilities-list" id="capabilities-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE TIMELINE ==================== -->
+    <section id="experience">
+      <div class="container">
+        <div class="section-eyebrow">04 / JOURNEY</div>
+        <h2 class="section-title">Experience & Milestones</h2>
+
+        <div class="timeline">
+          <div class="timeline-rail" aria-hidden="true">
+            <div class="timeline-progress" id="timeline-progress"></div>
+          </div>
+          <div id="timeline-items" style="display: flex; flex-direction: column; gap: 24px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact">
+      <div class="container contact-wrap">
+        <div class="contact-card tilt-3d">
+          <div>
+            <div class="section-eyebrow">05 / COLLABORATE</div>
+            <h2 class="contact-headline">Let's build something <span class="gradient-word" style="background: linear-gradient(120deg, var(--cyan), var(--violet), var(--magenta)); -webkit-background-clip: text; background-clip: text; color: transparent;">unreal</span> together.</h2>
+            <p style="color: var(--text-muted); max-width: 460px;">
+              Naya 3D portfolio, product launch ya interactive web experience banana hai? Message bhejein ya email copy karein.
+            </p>
+
+            <button class="email-copy-box" id="copy-email-btn" type="button" data-cursor-label="COPY">
+              <span id="email-display">hello@aaravstudio.dev</span>
+              <span style="color: var(--cyan); font-size: 0.78rem;">[COPY]</span>
+            </button>
+
+            <div class="socials-row" id="socials-row"></div>
+          </div>
+
+          <form class="contact-form" id="contact-form">
+            <div class="field-group">
+              <label for="contact-name">Your Name</label>
+              <input id="contact-name" type="text" placeholder="e.g. Rohan Verma" required />
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Email Address</label>
+              <input id="contact-email" type="email" placeholder="rohan@company.com" required />
+            </div>
+            <div class="field-group">
+              <label for="contact-msg">Project Vision</label>
+              <textarea id="contact-msg" rows="4" placeholder="Mujhe ek 3D interactive website chahiye..." required></textarea>
+            </div>
+            <button type="submit" class="btn-primary magnetic" data-cursor-label="SEND" style="justify-content: center;">
+              Send Message ✦
+            </button>
+            <div class="form-feedback" id="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 <strong data-brand style="color: var(--text);">AARAV.3D</strong> — Crafted with WebGL, Three.js & GSAP</span>
+      <span style="font-family: var(--font-mono); font-size: 0.78rem;">Edit details anytime in <code>js/portfolio-data.js</code></span>
+    </div>
+  </footer>
+
+  <!-- Project Case Study Modal -->
+  <div class="modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close modal">✕</button>
+      <div class="section-eyebrow" id="modal-cat">3D & WEBGL • 2026</div>
+      <h3 class="section-title" id="modal-title" style="font-size: clamp(1.8rem, 3.4vw, 2.5rem);">Project Title</h3>
+
+      <div class="project-visual" style="height: 220px; margin: 18px 0; transform: none;">
+        <canvas class="project-canvas" id="modal-canvas"></canvas>
+      </div>
+
+      <p id="modal-desc" style="color: var(--text-muted); font-size: 1rem;"></p>
+      <div class="modal-metrics" id="modal-metrics"></div>
+      <div class="tech-tags" id="modal-tech"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- External Motion & 3D Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- Portfolio Scripts -->
+  <script src="js/portfolio-data.js"></script>
+  <script src="js/scene3d.js"></script>
+  <script src="js/motion.js"></script>
+</body>
+</html>
